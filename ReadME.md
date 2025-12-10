@@ -1,160 +1,179 @@
-🧹 Metadata Wiper
+# 🧹 Metadata Wiper
 
-A local desktop GUI tool for permanently removing metadata from images and videos.
-Built with Python + Tkinter, featuring drag & drop, batch processing, and zero internet usage.
+A local desktop GUI tool for **permanently removing metadata from images and videos**.
+Built with **Python + Tkinter**, featuring **drag & drop**, batch processing, and **100% offline operation**.
 
-⚠️ This project is designed to run ONLY inside a .venv virtual environment.
-Do not install dependencies globally.
+> ⚠️ **This project MUST be run inside a `.venv` virtual environment.**  
+> Do **NOT** install dependencies globally.
 
-✅ Requirements
+---
 
-Python 3.9+
+## ✅ Requirements
 
-Virtual environment (.venv)
+- **Python 3.9+**
+- **Virtual environment (`.venv`) — mandatory**
+- **FFmpeg** (required for video metadata removal)
 
-FFmpeg (required for video metadata removal)
+---
 
-🧪 1. Create & Activate .venv (MANDATORY)
-Windows (PowerShell)
+## 🚨 Important Rule
+
+This project is **designed to run only inside a `.venv`**.
+
+If you run it with system Python, things may break  
+(`tkinterdnd2`, Pillow, or FFmpeg bindings).
+
+---
+
+## 🧪 1. Create & Activate `.venv` (MANDATORY)
+
+### Windows (PowerShell)
+```powershell
 python -m venv .venv
 .venv\Scripts\activate
+```
 
-macOS / Linux
+### macOS / Linux
+```bash
 python3 -m venv .venv
 source .venv/bin/activate
+```
 
-
-You must see the environment prefix:
-
+✅ You must see:
+```
 (.venv)
+```
 
+If you don’t — **stop and activate it**.
 
-If you don’t — stop and activate it.
+---
 
-📦 2. Install Dependencies (inside .venv)
+## 📦 2. Install Dependencies (inside `.venv` only)
+
+```bash
 pip install -r requirements.txt
+```
 
+`requirements.txt`:
+```txt
+Pillow>=10.0.0
+tkinterdnd2>=0.3.0
+```
 
-Required packages are listed in requirements.txt.
+---
 
-🎥 3. Install FFmpeg (Required for Videos)
-Windows
+## 🎥 3. Install FFmpeg (Required for Videos)
 
-Download from https://ffmpeg.org
+### Windows
+1. Download from https://ffmpeg.org
+2. Extract it
+3. Add `ffmpeg/bin` to system **PATH**
 
-Add ffmpeg/bin to PATH
-
-macOS
+### macOS
+```bash
 brew install ffmpeg
+```
 
-Linux
+### Linux
+```bash
 sudo apt install ffmpeg
+```
 
-
-Verify:
-
+Verify installation:
+```bash
 ffmpeg -version
+```
 
-▶️ 4. Run the Application
+If this fails, video metadata cleaning will not work.
+
+---
+
+## ▶️ 4. Run the Application
+
+```bash
 python wiper.py
+```
 
-🖱 How to Use
+A desktop window will open.
 
-Drag & drop image or video files into the window
-or
+---
 
-Click Select Files
+## 🖱 How to Use
 
-Cleaned versions are written to:
+1. **Drag & drop** image or video files into the window  
+   **or**
+2. Click **Select Files**
+3. Files are processed in the background
+4. Cleaned versions are saved into:
+   ```
+   Cleaned_Files/
+   ```
+5. Click **Open Output Folder** to view results
 
-Cleaned_Files/
+---
 
+## 🗂 Supported Formats
 
-Click Open Output Folder to view results
+### 🖼 Images
+- `.jpg`, `.jpeg`
+- `.png`
+- `.tiff`
+- `.webp`
 
-🗂 Supported Formats
-Images
+### 🎥 Videos
+- `.mp4`
+- `.mov`
+- `.mkv`
+- `.avi`
 
-.jpg, .jpeg
+Unsupported files are **skipped safely**.
 
-.png
+---
 
-.tiff
+## 🧠 How Metadata Cleaning Works
 
-.webp
+### 🖼 Images
+- Loaded via Pillow
+- EXIF orientation normalized
+- Image re-saved **without metadata**
+- No quality degradation
 
-Videos
+### 🎥 Videos
+- Processed using FFmpeg
+- Metadata stripped using:
+  ```bash
+  -map_metadata -1
+  ```
+- Video & audio streams copied (no re-encode)
+- Fast and lossless
 
-.mp4
+---
 
-.mov
+## 🔐 Privacy & Security
 
-.mkv
+- ✅ Fully offline
+- ✅ No telemetry
+- ✅ No internet access
+- ✅ No cloud uploads
 
-.avi
+---
 
-Unsupported files are skipped safely.
+## 🗂 Project Structure
 
-🧠 How Cleaning Works
-Images
-
-Loaded via Pillow
-
-EXIF orientation normalized
-
-Re-saved without metadata
-
-No quality degradation
-
-Videos
-
-Processed with FFmpeg:
-
--map_metadata -1
-
-Stream copy (no re-encode)
-
-Fast and lossless
-
-🔐 Privacy & Safety
-
-✅ Fully offline
-
-✅ No telemetry
-
-✅ No cloud
-
-✅ No logging outside app
-
-✅ Files never leave your machine
-
-🛠 Troubleshooting
-❌ Video cleaning fails
-
-FFmpeg not installed or not in PATH
-
-❌ Drag & drop doesn’t work
-
-Ensure tkinterdnd2 installed inside .venv
-
-Restart app after install
-
-❌ App won’t start
-
-Confirm .venv is active
-
-Do not run with system Python
-
-📂 Project Structure
+```text
 metadata-wiper/
 │
 ├── .venv/                # REQUIRED
 ├── wiper.py
 ├── requirements.txt
-├── Cleaned_Files/        # Auto-created
+├── Cleaned_Files/        # Auto-generated output
 └── README.md
+```
 
-🧾 License
+---
 
-Free to use, modify, and redistribute.
-No warranty.
+## 🧾 License
+
+Free to use, modify, and redistribute.  
+No warranty. Use at your own risk.
+
